@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/StationerySaleManagement">
+    <Resource name="jdbc/StationerySaleManagementDB"
+              auth="Container"
+              type="javax.sql.DataSource"
+              driverClassName="com.microsoft.sqlserver.jdbc.SQLServerDriver"
+              url="jdbc:sqlserver://LAPTOP-ML5846VI:1433;databaseName=StationerySaleManagementDB;encrypt=true;trustServerCertificate=true;"
+              username="productbd"
+              password="12345"
+              maxTotal="100"
+              maxIdle="30"
+              maxWaitMillis="10000"
+              removeAbandonedOnBorrow="true"
+              removeAbandonedTimeout="60" />
+
+    <Realm className="org.apache.catalina.realm.DataSourceRealm"
+           dataSourceName="jdbc/StationerySaleManagementDB"
+           debug="99"
+           localDataSource="true"
+           userTable="Users"
+           userNameCol="email"
+           userCredCol="password"
+           userRoleTable="Roles"
+           roleNameCol="rolename" />
+</Context>
